@@ -90,9 +90,9 @@ export function outOfScopeReason(stageId: AttackStageId): string {
 /**
  * The defender's strategies. Each carries content per attack stage it breaks
  * (the keys of `stages` decide which columns it appears under). The same
- * strategy targets a different object at each stage — interdiction stops the
- * *resources* under Resource acquisition but the *developing capability* under
- * Capability development — so summary and chain differ by stage; chain-step
+ * strategy targets a different object at each stage — denial degrades the
+ * *resources* under Resource acquisition but sabotages the *developing program*
+ * under Capability development — so summary and chain differ by stage; chain-step
  * descriptions then differ by vector. Only stage/vector pairs that are in scope
  * (see STAGE_SCOPE) are ever displayed, so other vectors are omitted below.
  *
@@ -105,83 +105,37 @@ export function outOfScopeReason(stageId: AttackStageId): string {
  */
 export const STRATEGIES: DefenseStrategy[] = [
   {
-    id: 'interdiction',
-    name: 'Interdiction',
-    accent: 'accent',
+    id: 'denial',
+    name: 'Denial',
+    accent: 'denial',
     stages: {
       'resource-acquisition': {
         summary:
-          'Interdict the resources the actor is acquiring, cutting off the inputs before they can become a capability.',
+          'Deny the value of the resources the actor acquires, so the inputs it obtains cannot become an effective capability.',
         chain: [
           {
             name: 'Target identification',
             descriptions: {
               'ai-capabilities':
-                'Identify the compute, data, model-weight, and talent flows feeding the actor’s AI program.',
+                'Identify the compute, data, model weights, and talent the actor is acquiring, and which inputs would most weaken the eventual capability if degraded.',
             },
           },
           {
             name: 'Capability development',
             descriptions: {
               'ai-capabilities':
-                'Build controls over those inputs — compute export controls, model-weight security, and know-your-customer rules on access.',
+                'Develop the means to degrade them — poisoning public datasets and models, and ensuring exfiltrated weights are flawed or traceable.',
             },
           },
           {
             name: 'Operational execution',
             descriptions: {
               'ai-capabilities':
-                'Apply the controls to cut off the inputs before they become a capability.',
+                'Corrupt the inputs the actor acquires so what it obtains cannot become an effective capability.',
             },
           },
         ],
       },
-      'capability-development': {
-        summary:
-          'Interdict the dangerous capability as it is developed, before it becomes operational.',
-        chain: [
-          {
-            name: 'Target identification',
-            descriptions: {
-              'ai-capabilities':
-                'Identify the actor’s training runs, fine-tuning, and points of model access.',
-              cyber:
-                'Identify the AI tooling and infrastructure the actor is assembling into a cyber capability.',
-              biological:
-                'Identify the AI tooling, synthesis access, and materials the actor is assembling into a biological capability.',
-            },
-          },
-          {
-            name: 'Capability development',
-            descriptions: {
-              'ai-capabilities':
-                'Build means to disrupt development — access revocation, technical safeguards, and oversight.',
-              cyber:
-                'Build means to disrupt it — tool-access restrictions, infrastructure takedowns, and screening.',
-              biological:
-                'Build means to disrupt it — synthesis screening, equipment controls, and material tracking.',
-            },
-          },
-          {
-            name: 'Operational execution',
-            descriptions: {
-              'ai-capabilities':
-                'Apply them to interdict the AI capability before it is operational.',
-              cyber:
-                'Apply them to interdict the cyber capability before it is operational.',
-              biological:
-                'Apply them to interdict the biological capability before it is operational.',
-            },
-          },
-        ],
-      },
-    },
-  },
-  {
-    id: 'denial',
-    name: 'Denial',
-    accent: 'success',
-    stages: {
       'capability-development': {
         summary:
           'Sabotage the adversary’s capability-development program so it fails to produce a working weapon — or so the weapon fails when used.',
@@ -258,7 +212,7 @@ export const STRATEGIES: DefenseStrategy[] = [
   {
     id: 'punishment',
     name: 'Punishment',
-    accent: 'attention',
+    accent: 'punishment',
     stages: {
       'resource-acquisition': {
         summary:

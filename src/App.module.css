@@ -51,15 +51,3 @@
   background-color: var(--fgColor-danger, #cf222e);
   border-color: var(--borderColor-danger-muted, #ff818266);
 }
-
-.footer {
-  margin-top: var(--stack-gap-spacious, 32px);
-  padding-top: var(--stack-gap-normal, 16px);
-  border-top: 1px solid var(--borderColor-default, #d1d9e0);
-  font-size: 0.8125rem;
-  color: var(--fgColor-muted, #59636e);
-}
-
-.footer p {
-  margin: 0;
-}

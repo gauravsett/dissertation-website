@@ -24,8 +24,8 @@ export default function App() {
           resource being acquired is AI capability itself, so that stage is
           analyzed under the AI&nbsp;capabilities vector instead. The actor&rsquo;s
           chain runs left&nbsp;&rarr;&nbsp;right; under each stage sit the defense
-          strategies that <em>break</em> it &mdash; interdiction, denial, and
-          punishment, drawn from deterrence theory. Expand a strategy to see its
+          strategies that <em>break</em> it &mdash; denial and punishment, drawn
+          from deterrence theory. Expand a strategy to see its
           ordered defense chain. A strategy that breaks more than one stage
           appears under each, mirroring how an ATT&amp;CK technique can live under
           multiple tactics.
@@ -62,13 +62,6 @@ export default function App() {
       <main>
         <DefenseMatrix vectorId={vectorId} />
       </main>
-
-      <footer className={styles.footer}>
-        <p>
-          Modeled on the MITRE ATT&amp;CK matrix layout. Strategy framing drawn
-          from deterrence theory (interdiction&nbsp;/&nbsp;denial&nbsp;/&nbsp;punishment).
-        </p>
-      </footer>
     </div>
   )
 }

@@ -2,8 +2,7 @@
 
 An interactive, MITRE ATT&CK-style matrix that crosses a threat actor's **attack
 chain** (horizontal stages) with the defender's **defense strategies** (vertical,
-collapsible cards), drawn from deterrence theory (interdiction / denial /
-punishment). Built for a dissertation on counter-AI strategy.
+collapsible cards), drawn from deterrence theory (denial / punishment). Built for a dissertation on counter-AI strategy.
 
 **Live site:** https://gauravsett.github.io/dissertation-website/
 

@@ -6,9 +6,9 @@
 // map are the stages it breaks, and it is rendered as a card under each.
 //
 // Card content varies along three axes: the strategy, the attack stage it sits
-// under (e.g. interdiction targets *resources* under Resource acquisition but
-// the *developing capability* under Capability development), and the threat
-// vector under analysis (selects each chain step's description).
+// under (e.g. denial degrades *resources* under Resource acquisition but
+// sabotages the *developing program* under Capability development), and the
+// threat vector under analysis (selects each chain step's description).
 
 /** The ordered stages of the attacker's chain — these are the matrix columns. */
 export type AttackStageId =
@@ -24,10 +24,10 @@ export interface AttackStage {
 }
 
 /** The deterrence-theory strategy types; each maps to a Primer color role. */
-export type StrategyType = 'interdiction' | 'denial' | 'punishment'
+export type StrategyType = 'denial' | 'punishment'
 
-/** A Primer Primitives functional color role used to accent a strategy. */
-export type Accent = 'accent' | 'success' | 'attention'
+/** Per-strategy color identity; resolved to hex accent variables in CSS. */
+export type Accent = 'denial' | 'punishment'
 
 /** One ordered step of a strategy's own defense chain. */
 export interface DefenseChainStep {

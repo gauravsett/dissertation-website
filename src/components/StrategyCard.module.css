@@ -49,6 +49,15 @@
 
 .count {
   flex: 0 0 auto;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  color: var(--accent-fg, #59636e);
+  background-color: var(--accent-subtle, #f6f8fa);
+  border: 1px solid var(--accent-muted, #d1d9e0);
 }
 
 .body {

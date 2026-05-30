@@ -1,5 +1,4 @@
 import { ChevronDownIcon, ChevronRightIcon } from '@primer/octicons-react'
-import { Label } from '@primer/react'
 import type { AttackStageId, DefenseStrategy, ThreatVectorId } from '../types'
 import { DefenseChainStep } from './DefenseChainStep'
 import styles from './StrategyCard.module.css'
@@ -15,13 +14,6 @@ interface Props {
   /** Threat vector under analysis — selects each chain step's description. */
   vectorId: ThreatVectorId
 }
-
-/** Map our accent role to a Primer Label variant. */
-const LABEL_VARIANT = {
-  accent: 'accent',
-  success: 'success',
-  attention: 'attention',
-} as const
 
 export function StrategyCard({
   strategy,
@@ -51,9 +43,7 @@ export function StrategyCard({
             {open ? <ChevronDownIcon size={16} /> : <ChevronRightIcon size={16} />}
           </span>
           <span className={styles.name}>{strategy.name}</span>
-          <Label variant={LABEL_VARIANT[strategy.accent]} className={styles.count}>
-            {stepCount} steps
-          </Label>
+          <span className={styles.count}>{stepCount} steps</span>
         </button>
       </h3>
 
