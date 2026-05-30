@@ -1,0 +1,71 @@
+/* Base + layout tokens. All custom CSS reads Primer Primitives variables with
+   literal fallbacks (var(--token, fallback)) so the page stays legible even if
+   a primitives import path shifts. */
+
+:root {
+  /* Matrix layout knobs reused across components. */
+  --matrix-columns: 3;
+  --matrix-gap: var(--stack-gap-spacious, 16px);
+  --matrix-max-width: 1200px;
+  --matrix-breakpoint: 900px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bgColor-default, #ffffff);
+  color: var(--fgColor-default, #1f2328);
+  font-family: var(
+    --fontStack-system,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Noto Sans',
+    Helvetica,
+    Arial,
+    sans-serif
+  );
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--fgColor-accent, #0969da);
+}
+
+/* Accent role → color tokens. Any element carrying data-accent resolves these
+   two variables, which components read for borders, labels, and swatches.
+   Interdiction = accent (blue), Denial = success (green), Punishment =
+   attention (yellow/amber). */
+[data-accent='accent'] {
+  --accent-fg: var(--fgColor-accent, #0969da);
+  --accent-muted: var(--borderColor-accent-muted, #54aeff66);
+  --accent-subtle: var(--bgColor-accent-muted, #ddf4ff);
+}
+[data-accent='success'] {
+  --accent-fg: var(--fgColor-success, #1a7f37);
+  --accent-muted: var(--borderColor-success-muted, #4ac26b66);
+  --accent-subtle: var(--bgColor-success-muted, #dafbe1);
+}
+[data-accent='attention'] {
+  --accent-fg: var(--fgColor-attention, #9a6700);
+  --accent-muted: var(--borderColor-attention-muted, #d4a72c66);
+  --accent-subtle: var(--bgColor-attention-muted, #fff8c5);
+}
+
+/* Respect users who prefer reduced motion for the disclosure animations. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,65 @@
+.page {
+  max-width: var(--matrix-max-width, 1200px);
+  margin: 0 auto;
+  padding: var(--stack-padding-spacious, 32px) var(--stack-padding-normal, 16px)
+    var(--stack-padding-spacious, 32px);
+}
+
+.header {
+  margin-bottom: var(--stack-gap-spacious, 24px);
+}
+
+.title {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  color: var(--fgColor-default, #1f2328);
+}
+
+.intro {
+  max-width: 70ch;
+  margin: 0 0 1rem;
+  color: var(--fgColor-muted, #59636e);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--fgColor-muted, #59636e);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: var(--borderRadius-small, 4px);
+  background-color: var(--accent-fg, #57606a);
+  border: 1px solid var(--accent-muted, transparent);
+}
+
+.swatchAttack {
+  background-color: var(--fgColor-danger, #cf222e);
+  border-color: var(--borderColor-danger-muted, #ff818266);
+}
+
+.footer {
+  margin-top: var(--stack-gap-spacious, 32px);
+  padding-top: var(--stack-gap-normal, 16px);
+  border-top: 1px solid var(--borderColor-default, #d1d9e0);
+  font-size: 0.8125rem;
+  color: var(--fgColor-muted, #59636e);
+}
+
+.footer p {
+  margin: 0;
+}
